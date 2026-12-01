@@ -1,0 +1,9 @@
+# LibreLane run outputs (large, regenerable)
+designs/*/runs/
+# Simulation artifacts
+*.vcd
+*.vvp
+# Local-only toolchain smoke test (not part of the portfolio)
+designs/counter8/
+# Claude Code project notes (local only)
+CLAUDE.md
