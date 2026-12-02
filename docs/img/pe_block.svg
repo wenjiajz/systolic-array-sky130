@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- background (keeps it readable on GitHub dark mode) -->
+  <rect x="0" y="0" width="900" height="500" fill="#ffffff"/>
+
+  <!-- PE boundary -->
+  <rect x="150" y="45" width="600" height="370" rx="10" fill="#f7f7f9" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="165" y="70" font-size="16" font-weight="bold" fill="#333">PE (processing element)</text>
+
+  <!-- ===== a path (top) ===== -->
+  <line x1="40" y1="110" x2="575" y2="110" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="40" y="100" font-size="14" font-weight="bold" fill="#333">a_in</text>
+  <text x="40" y="128" font-size="11" fill="#666">signed [7:0]</text>
+  <!-- a_out register -->
+  <rect x="577" y="90" width="80" height="40" rx="4" fill="#fde8c8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="617" y="115" font-size="13" text-anchor="middle" fill="#333">a reg</text>
+  <path d="M577,122 L585,126 L577,130" fill="none" stroke="#b7791f" stroke-width="1.2"/>
+  <line x1="657" y1="110" x2="855" y2="110" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="790" y="100" font-size="14" font-weight="bold" fill="#333">a_out</text>
+  <text x="790" y="128" font-size="11" fill="#666">→ PE to the right</text>
+
+  <!-- ===== b path (bottom) ===== -->
+  <line x1="40" y1="370" x2="575" y2="370" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="40" y="360" font-size="14" font-weight="bold" fill="#333">b_in</text>
+  <text x="40" y="388" font-size="11" fill="#666">signed [7:0]</text>
+  <!-- b_out register -->
+  <rect x="577" y="350" width="80" height="40" rx="4" fill="#fde8c8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="617" y="375" font-size="13" text-anchor="middle" fill="#333">b reg</text>
+  <path d="M577,382 L585,386 L577,390" fill="none" stroke="#b7791f" stroke-width="1.2"/>
+  <line x1="657" y1="370" x2="855" y2="370" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="790" y="360" font-size="14" font-weight="bold" fill="#333">b_out</text>
+  <text x="790" y="388" font-size="11" fill="#666">↓ PE below</text>
+
+  <!-- taps into the multiplier -->
+  <circle cx="195" cy="110" r="4" fill="#333"/>
+  <polyline points="195,110 195,205 238,205" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="195" cy="370" r="4" fill="#333"/>
+  <polyline points="195,370 195,255 238,255" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ===== mult8 ===== -->
+  <rect x="240" y="180" width="100" height="100" rx="6" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="290" y="226" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a365d">mult8</text>
+  <text x="290" y="246" font-size="12" text-anchor="middle" fill="#1a365d">a × b</text>
+
+  <!-- mult -> add32 -->
+  <line x1="340" y1="215" x2="418" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="379" y="205" font-size="12" text-anchor="middle" fill="#333">mult</text>
+  <text x="379" y="233" font-size="10" text-anchor="middle" fill="#666">[15:0]</text>
+
+  <!-- ===== add32 ===== -->
+  <rect x="420" y="180" width="100" height="100" rx="6" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="472" y="236" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a365d">add32</text>
+  <text x="472" y="254" font-size="11" text-anchor="middle" fill="#1a365d">sign-ext + add</text>
+  <text x="426" y="219" font-size="9" fill="#2b6cb0">prod</text>
+  <text x="426" y="273" font-size="9" fill="#2b6cb0">cout</text>
+
+  <!-- add32 -> acc register -->
+  <line x1="520" y1="230" x2="575" y2="230" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="548" y="220" font-size="12" text-anchor="middle" fill="#333">add</text>
+  <text x="548" y="248" font-size="10" text-anchor="middle" fill="#666">[31:0]</text>
+
+  <!-- ===== accumulator register ===== -->
+  <rect x="577" y="200" width="80" height="60" rx="4" fill="#fde8c8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="617" y="227" font-size="13" text-anchor="middle" fill="#333">acc reg</text>
+  <text x="617" y="244" font-size="10" text-anchor="middle" fill="#666">32-bit</text>
+  <path d="M577,250 L585,254 L577,258" fill="none" stroke="#b7791f" stroke-width="1.2"/>
+  <!-- clear stub -->
+  <line x1="635" y1="160" x2="635" y2="198" stroke="#c53030" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="635" y="153" font-size="12" text-anchor="middle" fill="#c53030">clear</text>
+
+  <!-- acc output -->
+  <line x1="657" y1="230" x2="855" y2="230" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="790" y="220" font-size="14" font-weight="bold" fill="#333">c_out</text>
+  <text x="790" y="248" font-size="11" fill="#666">signed [31:0]</text>
+
+  <!-- feedback: c_out -> add32.cout -->
+  <circle cx="700" cy="230" r="4" fill="#333"/>
+  <polyline points="700,230 700,310 395,310 395,265 418,265" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="548" y="328" font-size="11" text-anchor="middle" fill="#666">feedback: running sum</text>
+
+  <!-- ===== legend ===== -->
+  <rect x="150" y="440" width="22" height="16" rx="3" fill="#dbeafe" stroke="#2b6cb0"/>
+  <text x="180" y="453" font-size="12" fill="#333">combinational</text>
+  <rect x="300" y="440" width="22" height="16" rx="3" fill="#fde8c8" stroke="#b7791f"/>
+  <path d="M300,449 L306,452 L300,455" fill="none" stroke="#b7791f" stroke-width="1"/>
+  <text x="330" y="453" font-size="12" fill="#333">register (clk, async rst_n → 0)</text>
+  <line x1="545" y1="448" x2="567" y2="448" stroke="#c53030" stroke-width="1.8"/>
+  <text x="575" y="453" font-size="12" fill="#333">clear: synchronous zero of acc</text>
+  <text x="150" y="484" font-size="11" fill="#666">Each cycle: c_out ← c_out + a_in·b_in;  a_out ← a_in;  b_out ← b_in</text>
+</svg>

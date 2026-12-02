@@ -6,6 +6,23 @@ flow on the SkyWater SKY130 130 nm PDK. The project is mainly about
 **physical design**: scaling studies, floorplanning, timing closure, and a
 flat vs. hierarchical (hardened-macro) comparison.
 
+## Architecture
+
+### Processing element (PE)
+
+Each PE is one cell of the array. Every clock cycle it multiplies the operands
+passing through it, adds the product to a 32-bit running sum, and forwards
+`a` to the right and `b` downward through registers.
+
+![PE block diagram](docs/img/pe_block.svg)
+
+| Block | Type | Function |
+|---|---|---|
+| `mult8` | combinational | signed 8×8 → 16-bit product |
+| `add32` | combinational | sign-extends the product to 32 bits and adds it to the accumulator |
+| acc reg | register | 32-bit running sum, synchronous `clear` |
+| a / b reg | register | 1-cycle pass-through to neighboring PEs |
+
 ## Roadmap
 
 | Phase | Goal | Status |
