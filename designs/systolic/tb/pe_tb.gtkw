@@ -1,0 +1,30 @@
+[*] GTKWave save file for pe_tb: open with  gtkwave pe_tb.gtkw
+[dumpfile] "pe_tb.vcd"
+[timestart] 0
+@200
+-Control
+@28
+pe_tb.clk
+pe_tb.rst_n
+pe_tb.clear
+@200
+-Inputs
+@424
+pe_tb.a_in[7:0]
+pe_tb.b_in[7:0]
+@200
+-Inside the PE
+@424
+pe_tb.dut.mult[15:0]
+pe_tb.dut.add[31:0]
+@200
+-Outputs
+@424
+pe_tb.c_out[31:0]
+pe_tb.a_out[7:0]
+pe_tb.b_out[7:0]
+@200
+-Testbench
+@424
+pe_tb.expected
+pe_tb.errors
