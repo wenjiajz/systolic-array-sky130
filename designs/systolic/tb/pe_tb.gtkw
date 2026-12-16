@@ -16,6 +16,10 @@ pe_tb.b_in[7:0]
 -Inside the PE
 @424
 pe_tb.dut.mult[15:0]
+pe_tb.dut.prod_reg[15:0]
+@28
+pe_tb.dut.clear_d
+@424
 pe_tb.dut.add[31:0]
 @200
 -Outputs
