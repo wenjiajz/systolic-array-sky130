@@ -28,6 +28,13 @@ passing through it, adds the product to a 32-bit running sum, and forwards
 The PE is pipelined into two stages (multiply, then accumulate): a result reaches
 `c_out` two cycles after its operands enter, and a new pair is accepted every cycle.
 
+### Systolic array (2×2 shown, in progress)
+
+![2×2 systolic array block diagram](docs/img/array_2x2.svg)
+
+The array is N×N, with `N` as a parameter. Each PE computes one element of C = A × B.
+Inputs are staggered so that matching values of A and B meet in the right PE.
+
 ## Roadmap
 
 | Phase | Goal | Status |
