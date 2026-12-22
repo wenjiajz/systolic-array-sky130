@@ -51,7 +51,7 @@ The PE is pipelined into two stages (multiply, then accumulate): a result reache
 | Max slew / max cap violations | 0 / 0 |
 | DRC (Magic, KLayout) / LVS / antenna | 0 / 0 / 0 / 0 |
 | Std-cell area | 8,896 µm² |
-| Power (typical) | 3.17 mW |
+| Power (nom_tt_025C_1v80) | 2.73 mW |
 
 ![PE layout](docs/img/pe_layout.png)
 
