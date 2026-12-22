@@ -38,7 +38,6 @@ The PE is pipelined into two stages (multiply, then accumulate): a result reache
 | 3 | Scaling study: 2×2 / 4×4 / 8×8 area, Fmax, power | |
 | 4 | PD experiments: floorplan, density, pin placement, SDC, CTS | |
 | 5 | Flat vs. hierarchical (PE as hardened macro) | |
-| 6 | Tiny Tapeout submission | |
 
 ## Results
 
